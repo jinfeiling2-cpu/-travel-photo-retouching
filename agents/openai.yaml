@@ -1,0 +1,13 @@
+interface:
+  display_name: 旅行摄影后期
+  short_description: 按现场光线与题材选调色风格，校正建筑透视、清理街景并复核细节
+  default_prompt: 用 $travel-photo-retouching 为这组旅行照片选择最适合的风格并自然精修。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
