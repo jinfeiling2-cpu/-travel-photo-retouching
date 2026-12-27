@@ -15,6 +15,8 @@ with tempfile.TemporaryDirectory() as tmp:
             return np.asarray(Image.open(Path(tmp)/(name+".png")))
     x = np.arange(96*64*3,dtype=np.uint8).reshape(64,96,3)
     Image.fromarray(x).save(Path(tmp)/"src.png")
+    Image.fromarray(x).save(Path(tmp)/"input.jpg")
+    subprocess.run([sys.executable,str(script),"input.jpg","jpeg.png"],cwd=tmp,check=True)
     Image.new("RGB",(96,64),"red").save(Path(tmp)/"patch.png")
     m = Image.new("L",(96,64))
     m.paste(255,(20,10,50,40))

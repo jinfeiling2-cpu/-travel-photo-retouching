@@ -20,7 +20,7 @@ SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB"))
 
 def read(path):
     with Image.open(path) as f:
-        if f.mode != "RGB" or f.format not in ("PNG","JPEG") or f.is_animated:
+        if f.mode != "RGB" or f.format not in ("PNG","JPEG") or getattr(f,"is_animated",False):
             raise ValueError("Expected single RGB PNG/JPEG")
         im = ImageOps.exif_transpose(f)
         icc = im.info.get("icc_profile")
